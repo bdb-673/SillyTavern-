@@ -1,0 +1,59 @@
+@import url('./arrival.css');
+:host {display:block;width:100%;height:100%;isolation:isolate}
+* {box-sizing:border-box;pointer-events:none;user-select:none}
+.entrance,.departure {position:absolute;inset:0;overflow:hidden}
+.entrance {display:grid;place-items:center;background:#060707;animation:nb-entry 5.05s both}
+button {
+    pointer-events:auto;cursor:pointer;position:absolute;right:max(2.2vw,16px);bottom:max(3.3vh,16px);
+    background:#08050be6;color:#ffeaf4;padding:.38em 1.65em;font:16px/1.35 "Microsoft YaHei",sans-serif;
+    border:1px solid #ac98a2;border-radius:3px;letter-spacing:.12em;
+}
+button:hover {color:#fff;border-color:#ffacc0;background:#561933}
+button:focus-visible {outline:2px solid #ffacc0;outline-offset:3px}
+.departure {animation:nb-shade 2.7s both}
+.departure.quiet {background:#15061180}
+.arm {
+    position:absolute;left:-1px;top:50%;width:min(53vw,89dvh);aspect-ratio:544/480;
+    transform-origin:50% 65%;background:url('./bell.webp') 0 0/600% 100% no-repeat;
+    filter:drop-shadow(3px 5px 5px #13061780);
+    animation:nb-reach 1.27s both, nb-poses 1.27s steps(1,end) both;
+}
+.spiral {
+    position:absolute;left:50%;top:50%;width:115vmax;width:hypot(115vw,115dvh);height:auto;
+    filter:blur(1.5px) drop-shadow(0 0 5px #f31f6345);
+    animation:nb-coil 1.78s .92s both;
+}
+.veil {position:absolute;inset:0;background:#0d030b;animation:nb-close .38s 2.32s both}
+@keyframes nb-entry {0% {opacity:0} 5%,96% {opacity:1} 100% {opacity:.97}}
+@keyframes nb-reach {
+    0% {transform:translate(-103%,2%) scaleX(-1)}
+    23%,71% {transform:translate(0,-47%) scaleX(-1)}
+    84% {transform:translate(0,-49%) scaleX(-1)}
+    100% {transform:translate(-103%,-33%) scaleX(-1)}
+}
+@keyframes nb-poses {
+    0% {background-position:0 0}
+    30% {background-position:20% 0}
+    37% {background-position:40% 0}
+    49% {background-position:60% 0}
+    57% {background-position:80% 0}
+    65%,100% {background-position:100% 0}
+}
+@keyframes nb-shade {
+    0% {background:transparent}
+    18%,32% {background:#15031687}
+    47% {background:#74123923}
+    79%,100% {background:#d8115335}
+}
+@keyframes nb-coil {
+    0% {transform:translate(-50%,-50%) rotate(-125deg) scale(1.5);opacity:0}
+    24% {opacity:.52}
+    54% {opacity:.85}
+    83% {opacity:.81}
+    100% {transform:translate(-50%,-50%) rotate(155deg) scale(.79);opacity:.92}
+}
+@keyframes nb-close {from {opacity:0} to {opacity:1}}
+@media (prefers-reduced-motion:reduce) {
+    .entrance,.departure {animation:none}
+    .arm,.spiral {display:none}
+}

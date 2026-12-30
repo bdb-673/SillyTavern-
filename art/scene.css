@@ -274,7 +274,7 @@ body.night-pc {
     --nt-label-size:clamp(13px,1.07vw,20px);
     /* Keep the chain short while leaving room for the 22×31 proof marks. */
     --nt-base:max(33dvh,calc(var(--nt-title-top) + var(--nt-title-size) * 1.55 + 2.4dvh + var(--nt-gap) * .47 * 31 / 22 + var(--nt-bottle) * 1.05));
-    --nt-card:min(6.38vw,11.9dvh);
+    --nt-card:min(6.2vw,11.7dvh);
     overflow:hidden!important;
     --nt-brush:polygon(0 15%,5% 12%,3% 2%,43% 3%,69% 0,99% 3%,98% 14%,100% 20%,96% 36%,98% 43%,96% 51%,97% 63%,94% 68%,96% 85%,93% 97%,54% 99%,27% 97%,4% 100%,6% 85%,3% 83%,4% 68%,1% 59%,2% 46%,0 40%,3% 27%);
     --nt-serif:"Times New Roman","STZhongsong","SimSun",serif;
@@ -610,20 +610,20 @@ body.night-pc #nt-list p {
     font:400 clamp(13px,1.05vw,16px)/1.6 "Microsoft YaHei",sans-serif;
 }
 body.night-pc #nt-cards {
-    position:absolute;left:12.3vw;bottom:-1.5dvh;transform:translateX(-50%);
-    height:calc(var(--nt-card)*1.77);width:calc(var(--nt-card)*3.15);z-index:3;
+    position:absolute;left:12.35vw;bottom:-1.4dvh;transform:translateX(-50%);
+    height:calc(var(--nt-card)*1.77);width:calc(var(--nt-card)*3.48);z-index:3;
 }
 body.night-pc #night-table #nt-cards button {
-    left:50%;bottom:var(--nt-d,0);width:var(--nt-card);aspect-ratio:452/800;
+    left:50%;bottom:var(--nt-d);width:var(--nt-card);aspect-ratio:452/800;
     background:var(--nt-art) center/100% 100% no-repeat;transform-origin:50% 60%;
-    transform:translateX(calc(-50% + var(--nt-x,0%))) rotate(var(--nt-a,0deg));
+    transform:translateX(calc(-50% + var(--slot) * 62%)) rotate(calc(var(--slot) * 5deg));
     filter:drop-shadow(0 4px 4px #090108a8);transition:translate .17s;
 }
-body.night-pc #nt-role {--nt-art:url(c3.webp);--nt-x:-107%;--nt-a:-16deg;--nt-d:-2.2dvh}
-body.night-pc #nt-check {--nt-art:url(inspect.png);--nt-x:-54%;--nt-a:-8deg;--nt-d:-.5dvh}
-body.night-pc #nt-break {--nt-art:url(hammer-card.png)}
-body.night-pc #nt-shortcuts {--nt-art:url(c7.webp);--nt-x:54%;--nt-a:8deg;--nt-d:-.5dvh}
-body.night-pc #nt-exit {--nt-art:url(c4.webp);--nt-x:107%;--nt-a:16deg;--nt-d:-2.2dvh}
+body.night-pc #nt-cards #nt-role {--nt-art:url(c3.webp);--slot:-2;--nt-d:-.95dvh}
+body.night-pc #nt-cards #nt-check {--nt-art:url(inspect.png);--slot:-1;--nt-d:-.24dvh}
+body.night-pc #nt-cards #nt-break {--nt-art:url(hammer-card.png);--slot:0;--nt-d:0px}
+body.night-pc #nt-cards #nt-shortcuts {--nt-art:url(c7.webp);--slot:1;--nt-d:-.24dvh}
+body.night-pc #nt-cards #nt-exit {--nt-art:url(c4.webp);--slot:2;--nt-d:-.95dvh}
 body.night-pc #nt-cards button span {
     position:absolute;left:8%;top:18.5%;writing-mode:vertical-rl;color:#fff5e9;
     padding:.48em .12em .8em;white-space:nowrap;font:900 clamp(12px,min(1.1vw,2.05dvh),19px)/1.35 var(--nt-serif);

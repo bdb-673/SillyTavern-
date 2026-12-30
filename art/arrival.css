@@ -1,0 +1,188 @@
+#nt-arrival {
+    --u: min(1vw, 1.65dvh);
+    --ink: #fff8f3;
+    --rose: #f15980;
+    position: relative;
+    width: calc(100 * var(--u));
+    height: 100dvh;
+    isolation: isolate;
+    direction: ltr;
+    line-height: 1;
+    color: var(--ink);
+    font-family: "KaiTi", "STKaiti", "Kaiti SC", serif;
+    text-shadow: none;
+    user-select: none;
+}
+#nt-arrival .na-art {
+    position: absolute;
+    --art-width: clamp(100%, calc(28% + 119dvh), 118%);
+    bottom: 0;
+    left: calc(-1.5% - (var(--art-width) - 100%) * .665);
+    width: var(--art-width);
+    aspect-ratio: 1440/978;
+    background: url("./toast.jpg") center / 100% 100% no-repeat;
+    clip-path: polygon(0 10.95%,100% 10.95%,100% 28%,65.9% 28%,65.9% 79%,100% 79%,100% 99.25%,0 99.25%);
+    transform: translateY(.82%);
+}
+#nt-arrival .na-copy {
+    position: absolute;
+    width: 40%;
+    top: calc(68% - 29.6 * var(--u));
+    left: 59.8%;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    text-align: center;
+}
+#nt-arrival .na-title {
+    white-space: nowrap;
+    font: 400 calc(5.08 * var(--u))/1.25 "STXingkai","华文行楷","STKaiti","KaiTi","Kaiti SC",serif;
+    transform: rotate(-3deg);
+    color: var(--ink);
+}
+#nt-arrival .na-title small { font: inherit; color: inherit; opacity: 1; font-size: .7em; margin-inline: -.05em .04em }
+#nt-arrival .na-title span { color: var(--rose); font-size: 1.14em }
+#nt-arrival .na-status {
+    position: relative;
+    font-size: calc(1.84 * var(--u));
+    letter-spacing: .21em;
+    padding-left: .21em;
+    margin-top: calc(1.2 * var(--u));
+    color: #efb3c2;
+}
+#nt-arrival .na-status i {
+    position: absolute;
+    left: 100%;
+    bottom: .13em;
+    width: .135em;
+    height: .135em;
+    border-radius: 50%;
+    background: currentColor;
+    box-shadow: .32em 0, .64em 0;
+    animation: na-wait 1.4s ease-in-out alternate infinite;
+}
+#nt-arrival .na-pour {
+    position: relative;
+    font-size: calc(1.05 * var(--u));
+    width: 20em;
+    height: 16.4em;
+    margin: .7em auto 1.35em;
+}
+#nt-arrival .na-bottle {
+    position: absolute;
+    display: block;
+    top: 5.6em;
+    left: 48%;
+    width: auto;
+    max-width: none;
+    height: 10.7em;
+    transform-origin: 50% 1%;
+    transform: translateX(-50%) rotate(-107deg);
+    animation: na-tilt 1.6s ease-in-out alternate infinite;
+}
+#nt-arrival .na-cup {
+    position: absolute;
+    left: 48%;
+    bottom: 0;
+    width: 4.9em;
+    height: 6.86em;
+    transform: translateX(-50%);
+    background: url("./shot.png") center 73.6% / 300% auto no-repeat;
+}
+#nt-arrival .na-stream, #nt-arrival .na-inside::before {
+    position: absolute;
+    background: linear-gradient(90deg,#d94c75,#fff1f8 40%,#ff8caa 70%,#de4772);
+    border-radius: 30%;
+    width: .29em;
+    left: calc(48% - .145em);
+    top: 5.62em;
+    bottom: 6.1em;
+}
+#nt-arrival .na-inside {
+    position: absolute;
+    inset: 10% 8% 20%;
+    background: linear-gradient(95deg,#eab7ca,#fff9fb 24%,#f9e3eb 40%,#fff8fa 83%,#e2a7bc);
+    clip-path: polygon(0 0,100% 0,85% 90%,81% 96%,67% 100%,33% 100%,19% 96%,15% 90%);
+    overflow: hidden;
+}
+#nt-arrival .na-inside::before { content: ""; top: -4%; bottom: 0; left: calc(50% - .145em) }
+#nt-arrival .na-liquid {
+    position: absolute;
+    inset: 0;
+    animation: na-fill 4s cubic-bezier(.2,.55,.4,1) forwards;
+}
+#nt-arrival .na-liquid::before {
+    content: "";
+    position: absolute;
+    inset: 0 -15% -15%;
+    background: linear-gradient(#ffdae9, #e94279 6%,#ff729d 20%,#ffb4ca 60%,#fff0f6 90%);
+    border-radius: 50% 50% 0 0 / 7% 7% 0 0;
+    animation: na-wave 1.15s ease-in-out infinite alternate;
+}
+#nt-arrival .na-liquid::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 26%;
+    width: 48%;
+    height: 9%;
+    border: .11em solid #fff7fa;
+    border-radius: 50%;
+    animation: na-ring 1.05s ease-out infinite;
+}
+#nt-arrival .na-fact { width: 85%; text-align: center }
+#nt-arrival .na-question {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: .6em;
+    font: 400 calc(2.1 * var(--u))/1.2 "STXingkai","华文行楷","STKaiti","KaiTi",serif;
+    color: #ff99b4;
+}
+#nt-arrival .na-question::before, #nt-arrival .na-question::after {
+    content: "";
+    width: 2.3em;
+    height: .08em;
+    transform: rotate(-3deg);
+    background: linear-gradient(90deg,transparent,#e67a9b);
+    border-radius: 50%;
+}
+#nt-arrival .na-question::after { transform: rotate(183deg); margin-left: -.55em }
+#nt-arrival .na-answer {
+    max-width: 22em;
+    margin: .54em auto 0;
+    font: 400 max(14px, calc(1.33 * var(--u)))/1.58 "Microsoft YaHei", "PingFang SC", sans-serif;
+    text-wrap: balance;
+    white-space: pre-line;
+    color: #f5dfe4;
+}
+@keyframes na-wait { from {opacity:.4} to {opacity:1} }
+@keyframes na-tilt { to { transform: translateX(-50%) rotate(-101deg) } }
+@keyframes na-fill { from {transform:translateY(91%)} to {transform:translateY(10%)} }
+@keyframes na-wave { from {transform:rotate(-4deg)} to {transform:rotate(4deg)} }
+@keyframes na-ring { from {opacity:.95;transform:scale(.2)} to {opacity:0;transform:scale(1.5)} }
+@media (max-aspect-ratio: 11/10) {
+    #nt-arrival {
+        --u: min(1.65vw, .98dvh);
+        height: min(100dvh, 168vw);
+        width: 100vw;
+    }
+    #nt-arrival .na-art {
+        left: 50%;
+        top: -5.8%;
+        width: min(130vw, 80dvh);
+        bottom: auto;
+        transform: translateX(-34%);
+        clip-path: polygon(0 10.95%,66% 10.95%,66% 79%,69% 79%,69% 99.25%,0 99.25%);
+        mask-image: linear-gradient(black 0 86%,transparent 99.25%);
+    }
+    #nt-arrival .na-copy { top: 47%; width: 100%; left: 0 }
+    #nt-arrival .na-status { font-size: calc(2.45 * var(--u)); margin-top: calc(2 * var(--u)) }
+    #nt-arrival .na-pour { font-size: calc(1.16 * var(--u)) }
+    #nt-arrival .na-question { font-size: calc(3 * var(--u)) }
+    #nt-arrival .na-answer { font-size: clamp(13px, calc(2 * var(--u)), 20px) }
+}
+@media (prefers-reduced-motion:reduce) {
+    #nt-arrival .na-pour *, #nt-arrival .na-status i, #nt-arrival .na-liquid::before, #nt-arrival .na-liquid::after { animation: none }
+    #nt-arrival .na-liquid { transform: translateY(10%) }
+}
