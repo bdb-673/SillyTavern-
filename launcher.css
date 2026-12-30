@@ -1,0 +1,35 @@
+/* No changes to the host UI until the bottle is opened. */
+body #nightbar-entry {
+    all:initial;position:fixed;right:18px;top:38%;z-index:990;box-sizing:border-box;
+    width:58px;height:82px;display:grid;place-items:center;isolation:isolate;
+    cursor:grab;touch-action:none;user-select:none;pointer-events:auto;
+    font:600 14px/1.45 "Microsoft YaHei",sans-serif;color:#fff4e3;
+}
+body #nightbar-entry[hidden] {display:none!important}
+body #nightbar-entry:focus-visible {outline:2px solid #ff82af;outline-offset:4px;border-radius:40%}
+body #nightbar-entry::before {
+    content:"";position:absolute;inset:9px 3px 4px;z-index:-1;border-radius:48% 48% 44% 44%;
+    border:1px solid #c09165;box-shadow:0 3px 10px #090110aa,inset 0 0 0 2px #210d19,inset 0 0 0 3px #885166;
+    background:radial-gradient(ellipse,#a0356a,#401329 58%,#150d1b 86%);
+}
+body #nightbar-entry img {
+    width:37px;height:76px;object-fit:contain;pointer-events:none;transform:rotate(13deg);
+    filter:drop-shadow(0 2px 2px #0b000c) brightness(1.23);
+}
+body #nightbar-entry::after {
+    content:"✦";position:absolute;top:9px;right:0;color:#ffe7b0;
+    font:20px/1 Georgia,serif;text-shadow:0 1px 3px #250a13,0 0 6px #ff75a2;
+}
+body #nightbar-entry span {
+    position:absolute;right:calc(100% + 8px);white-space:nowrap;background:#23101f;
+    box-shadow:0 4px 15px #08040769;border:1px solid #b0737b;border-radius:4px;
+    padding:6px 13px;letter-spacing:1px;visibility:hidden;pointer-events:none;
+}
+body #nightbar-entry[data-left] span {left:calc(100% + 8px);right:auto}
+body #nightbar-entry:is(:hover,:focus-visible):not([data-drag]) span {visibility:visible}
+body #nightbar-entry[data-drag] {cursor:grabbing}
+body #nightbar-entry[aria-busy=true] {cursor:progress}
+@media(prefers-reduced-motion:no-preference) {
+    body #nightbar-entry img {transition:transform .22s}
+    body #nightbar-entry:is(:hover,:focus-visible) img {transform:rotate(-6deg) translateY(-3px)}
+}

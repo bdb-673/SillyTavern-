@@ -1,0 +1,16 @@
+{
+    "display_name": "酒鬼女神的酒诡 · 万魔殿",
+    "version": "1.0.0",
+    "author": "酒诡之夜",
+    "loading_order": 112,
+    "requires": [],
+    "optional": [],
+    "js": "index.js",
+    "css": "launcher.css",
+    "hooks": {
+        "activate": "activate",
+        "disable": "dispose",
+        "clean": "dispose",
+        "delete": "dispose"
+    }
+}
