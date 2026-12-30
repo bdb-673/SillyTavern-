@@ -1,5 +1,7 @@
-import {mount, unmount} from './table.js';
+import {mount, unmount, bottleNames} from './table.js';
 import {startPour} from './pour.js';
+import {configureLauncher} from './art/settings.js';
+import {transition} from './art/transitions.js';
 
 const desktop = matchMedia('(min-width: 1001px) and (min-height: 550px)');
 const positionKey = 'nightbar:bottle:v1';
@@ -64,20 +66,22 @@ export function activate() {
     const button=document.createElement('button');
     button.type='button';
     button.id='nightbar-entry';
-    button.setAttribute('aria-label','进入万魔殿 · 酒鬼女神的酒诡');
-    button.title='点击进入万魔殿，拖动调整位置';
+    button.setAttribute('aria-label','进入万魔殿');
     const image=new Image();
-    image.src=new URL('./art/astaquila.webp',import.meta.url).href;
     image.alt='';image.draggable=false;
     const caption=document.createElement('span');
     caption.textContent='进入万魔殿';
     button.append(image,caption);
     document.body.append(button);
     const place=draggable(button,signal);
-    let sheet, original, originalMedia, stopPour, mounted=false, timer;
+    let sheet, original, originalMedia, stopPour, mounted=false, timer, effect;
+    const settings=configureLauncher(bottleNames,button,image,place,enter);
 
     function leave() {
         clearTimeout(timer);
+        effect?.remove();
+        effect=null;
+        const wasActive=mounted;
         if (sheet) sheet.onload=sheet.onerror=null;
         try {
             if(mounted) unmount();
@@ -92,11 +96,17 @@ export function activate() {
                 else original.media=originalMedia;
                 original=null;
             }
-            button.hidden=false;
+            if(wasActive)settings.active(false);
             button.removeAttribute('aria-busy');
             caption.textContent='进入万魔殿';
             place();
         }
+    }
+    async function exit() {
+        if(!mounted || effect)return;
+        const outro=effect=transition(false);
+        await outro.ready;
+        if(effect===outro)leave();
     }
     function fail(message) {
         leave();
@@ -108,6 +118,7 @@ export function activate() {
         if (document.getElementById('night-table')) return notify('旧版酒诡桌面正在运行，请先切回日常主题再点击酒瓶。');
         const style=document.createElement('link');
         sheet=style;
+        const intro=effect=transition(true);
         button.setAttribute('aria-busy','true');
         caption.textContent='正在进入万魔殿';
         // Load the complete scene without affecting the current theme until ready.
@@ -116,10 +127,12 @@ export function activate() {
         style.href=new URL('./art/scene.css',import.meta.url).href;
         style.onerror=()=>fail('找不到场景样式，请检查扩展的 art 目录。');
         timer=setTimeout(()=>fail('场景加载超时，已恢复原界面。'),15000);
-        style.onload=()=>{
+        style.onload=async()=>{
             clearTimeout(timer);
             style.onload=style.onerror=null;
-            if(sheet!==style || signal.aborted || !desktop.matches)return leave();
+            await intro.ready;
+            if(sheet!==style || signal.aborted)return;
+            if(!desktop.matches)return leave();
             if(document.getElementById('night-table'))return fail('旧版桌面已启用，请先切回日常主题。');
             try {
                 // Only suspend the existing CSS. Never overwrite the user's theme or settings.
@@ -133,8 +146,10 @@ export function activate() {
                     throw Error('未能加载酒馆样式');
                 stopPour=startPour();
                 mounted=true;
-                mount(leave);
-                button.hidden=true;
+                mount(exit);
+                settings.active(true);
+                intro.remove();
+                effect=null;
                 button.removeAttribute('aria-busy');
             } catch(error) {
                 console.error('[NightBar]',error);
@@ -150,6 +165,7 @@ export function activate() {
     shutdown=()=>{
         controller.abort();
         leave();
+        settings.dispose();
         button.remove();
     };
 }

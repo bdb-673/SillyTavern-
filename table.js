@@ -26,6 +26,7 @@ const drinks = {
     'persona-management-button': ['贝尔芬格蜂蜜酒',1,'全～部交给我就好～'], // 21
     'rightNavHolder': ['地狱味美思',1,'地狱之酒还合你的口味吗？'],
 };
+export const bottleNames = Object.values(drinks).map(([name]) => name);
 const tipsyLimit = 99;
 const sessionScores = new Map();
 function scoreKey(ctx) {
