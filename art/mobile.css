@@ -1,0 +1,319 @@
+/* Compact portrait and landscape layout. All controls share the live table. */
+body:not(.nt-mobile) :is(#nt-reader,#nt-deal,#nt-ram,#nt-rack-key,#nt-shade) {display:none!important}
+html body.night-pc.nt-mobile {
+    --nt-trim:8px;
+    --nt-serif:Georgia,"Songti SC","STZhongsong",SimSun,serif;
+    --nm-height:100dvh;
+    --nm-top:0px;
+    --nm-head:calc(63px + env(safe-area-inset-top,0px));
+    --nm-foot:max(12px,env(safe-area-inset-bottom,0px));
+    --nm-w:min(100vw,620px);
+    --nm-card:min(16.7vw,9.05dvh,94px);
+    --nm-deck:calc(var(--nm-card)*1.77 + 14px);
+    --nm-glass:min(13.6vw,7dvh,82px);
+    --nm-cups:calc(var(--nm-foot) + var(--nm-deck) + 7.3dvh);
+    --nm-counter:calc(100dvh - var(--nm-cups) - var(--nm-glass)*1.15 - 32px);
+    --nm-scene:calc((var(--nm-counter) - var(--nm-head) + 16px)*1.2);
+    --nt-input:55px;
+    --nt-gap:min(22vw,82px);
+    --nt-label-size:15px;
+    --nt-bottle:min(14dvh,102px);
+    --nt-base:calc(var(--nm-head) + var(--nt-bottle) + 73px);
+    --nt-title-top:var(--nm-head);
+    -webkit-text-size-adjust:100%;
+}
+html body.nt-mobile.night-pc #night-table {
+    inset:var(--nm-top) 0 auto;height:var(--nm-height);touch-action:manipulation;
+}
+html body.nt-mobile.night-pc #nt-wood {background:none}
+html body.nt-mobile.night-pc #nt-wood::before {content:none}
+html body.nt-mobile.night-pc #nt-wood::after {border-image-slice:80;opacity:.92}
+html body.nt-mobile.night-pc #bg1::after {
+    height:100dvh;
+    background:linear-gradient(#100913 0%,transparent 13%,transparent 60%,#160d15 95%),
+        var(--night-scene) center 26px / auto min(82vw,57dvh) no-repeat,#100a12;
+}
+html body.nt-mobile.night-pc.nt-home:not(.nt-wide) #bg1::after {
+    background:
+        linear-gradient(#140b14 0px,transparent calc(var(--nm-head) + 40px),transparent var(--nm-counter),#1d1019 calc(var(--nm-counter) + 14dvh),#100a11 97%),
+        linear-gradient(90deg,#180e1970,transparent 24% 76%,#180e1970),
+        var(--night-scene) center top calc(var(--nm-head) - 16px) / auto var(--nm-scene) no-repeat,#120c13;
+}
+html body.nt-mobile.night-pc :is(#nt-mat,#nt-doll,#nt-hand,#nt-brand) {display:none!important}
+html body.nt-mobile.night-pc #night-table::before {
+    content:"";position:absolute;inset:5px 6px auto;height:calc(var(--nm-head) + 8px);
+    background:linear-gradient(#0f0a10 12%,#190e1af5 60%,#1b0e19b0 78%,transparent);
+}
+html body.nt-mobile.night-pc #nt-status {
+    top:calc(var(--nm-head) - 50px);left:50%;transform:translateX(-50%);
+    width:min(43%,340px);font:900 17px/1.4 var(--nt-serif);color:#fff3e7;
+}
+html body.nt-mobile.night-pc #nt-round {background:none;clip-path:none;font-size:1em;padding:0}
+html body.nt-mobile.night-pc #nt-turn {font-size:11px;color:#f5b2bb;letter-spacing:.19em}
+html body.nt-mobile.night-pc #nt-turn::before,html body.nt-mobile.night-pc #nt-turn::after {content:"✦";margin:0 7px;font-size:9px}
+html body.nt-mobile.night-pc #nt-round,
+html body.nt-mobile.night-pc.nt-home #nt-turn {font-size:0}
+html body.nt-mobile.night-pc #nt-round::before {content:"酒诡之夜";font-size:18px;letter-spacing:.16em}
+html body.nt-mobile.night-pc.nt-home #nt-turn::before {content:"✦  万 魔 殿  ✦";font:11px var(--nt-serif)}
+html body.nt-mobile.night-pc.nt-home #nt-turn::after {content:none}
+html body.nt-mobile.night-pc #night-table :is(#nt-rack-key,#nt-ram) {
+    display:flex;align-items:center;justify-content:center;top:calc(var(--nm-head) - 53px);
+    height:48px;width:24%;max-width:122px;background:none;z-index:7;
+}
+html body.nt-mobile.night-pc #night-table #nt-rack-key {left:max(8px,env(safe-area-inset-left))}
+#nt-rack-key i {display:block;width:18px;height:36px;background:center bottom / contain no-repeat;filter:brightness(1.23)}
+#nt-rack-key i:first-child {background-image:url(b2.webp);transform:rotate(-12deg)}
+#nt-rack-key i:nth-child(2) {background-image:url(b0.webp);height:42px}
+#nt-rack-key i:last-child {background-image:url(b1.webp);transform:rotate(12deg)}
+#nt-rack-key::after {content:"";position:absolute;bottom:2px;width:61px;height:3px;background:linear-gradient(#bf8fa4,#56354a)}
+html body.nt-mobile.night-pc #night-table #nt-ram {
+    right:max(9px,env(safe-area-inset-right));gap:3px;font:700 clamp(13px,4vw,18px) Georgia,serif;
+}
+#nt-ram span::after {content:"/99";font:12px Georgia,serif;color:#f3bacd}
+#nt-ram span {white-space:nowrap}
+#nt-ram i {
+    position:relative;display:block;width:clamp(36px,11.7vw,54px);aspect-ratio:218/139;
+    background:url(ref4.jpg) 82.84% 22.74% / 880.73% 776.98% no-repeat;
+    clip-path:polygon(0 62%,2% 42%,9% 54%,17% 48%,21% 24%,29% 9%,42% 3%,52% 6%,58% 1%,74% 6%,84% 4%,91% 18%,90% 37%,93% 52%,99% 39%,100% 59%,95% 64%,74% 63%,70% 90%,61% 100%,52% 93%,45% 77%,40% 61%,5% 67%);
+    filter:brightness(2.3);
+}
+#nt-ram b,#nt-ram b::before,#nt-ram b::after {
+    position:absolute;content:"";width:8%;height:18%;background:radial-gradient(#ffc5ca,#e00033 50%,#500018);
+    border-radius:50%;transform:rotate(-13deg);box-shadow:0 0 4px #ea003b;
+}
+#nt-ram b {left:55%;top:22%}
+#nt-ram b::before,#nt-ram b::after {width:100%;height:100%;left:-235%;top:76%}
+#nt-ram b::after {left:87%;top:139%;transform:rotate(19deg)}
+html body.nt-mobile.night-pc #night-table #nt-shade {display:none;inset:0;background:#0e0712bf;z-index:6;width:100%;height:100%}
+html body.nt-mobile.night-pc:is(.nt-board-open,.nt-rack-open) #night-table #nt-shade {display:block}
+html body.nt-mobile.night-pc:not(.nt-board-open) #nt-score,
+html body.nt-mobile.night-pc:not(.nt-rack-open) #night-table :is(#nt-shelf,#nt-coin){display:none}
+html body.nt-mobile.night-pc #night-table #nt-score {
+    right:50%;top:var(--nm-head);width:min(72vw,calc((var(--nm-height) - var(--nm-head) - 14px)*.81),340px);
+    z-index:8;animation:nm-drop .25s ease-out;
+}
+html body.nt-mobile.night-pc #nt-shelf {left:50%;z-index:8;background-size:9px auto;top:calc(var(--nm-head) - 2px);animation-duration:.36s}
+html body.nt-mobile.night-pc #nt-shelf svg {width:34%;left:33%}
+html body.nt-mobile.night-pc #night-table #nt-coin {
+    left:50%;transform:translateX(-50%);width:174px;z-index:8;
+    font-size:22px;top:calc(var(--nt-base) + 48px);
+}
+html body.nt-mobile.night-pc #nt-list {padding:26px 16px;width:min(92vw,480px)}
+html body.nt-mobile.night-pc #nt-list ul {grid-template-columns:1fr}
+html body.nt-mobile.night-pc #nt-list li {border-bottom:1px solid #72556655;border-top:none;padding:12px 0}
+html body.nt-mobile.night-pc #night-table #nt-list button {top:24px}
+html body.nt-mobile.night-pc #nt-list li::before {height:78px}
+html body.nt-mobile.night-pc.nt-home:not(.nt-wide) #nt-choices:not([hidden]) {bottom:var(--nm-cups);width:calc(var(--nm-w)*.95)}
+html body.nt-mobile.night-pc #night-table #nt-choices button {
+    height:auto;gap:6px;min-width:0;justify-content:flex-end;
+}
+html body.nt-mobile.night-pc #nt-choices button::before {width:calc(var(--nm-glass)*.44)}
+html body.nt-mobile.night-pc #nt-choices button i {width:var(--nm-glass)}
+html body.nt-mobile.night-pc #nt-choices button:nth-child(2) i {width:calc(var(--nm-glass)*1.22)}
+html body.nt-mobile.night-pc #nt-choices button:first-child:not(.nt-burning) i {filter:hue-rotate(-39deg)}
+html body.nt-mobile.night-pc #nt-choices button:last-child:not(.nt-burning) i {filter:hue-rotate(28deg)}
+html body.nt-mobile.night-pc #nt-choices span {
+    font-size:clamp(13px,3.7vw,17px);line-height:2.13;letter-spacing:.035em;
+    background:#372331;text-overflow:ellipsis;overflow:hidden;padding:0 3px;
+}
+html body.nt-mobile.night-pc #nt-choices button:nth-child(2):not(.nt-sealed) span {background:#ff3974;color:#240d1d}
+html body.nt-mobile.night-pc #nt-choices .nt-face {width:var(--nm-glass);margin-bottom:10px}
+html body.nt-mobile.night-pc #nt-lighter {
+    width:min(31vw,16dvh);right:-2vw;bottom:auto;
+    top:calc(var(--nm-height) - var(--nm-foot) - var(--nm-deck) - min(31vw,16dvh)*.584 + 8px);
+}
+html body.nt-mobile.night-pc.nt-home:not(.nt-wide) #night-table.nt-holding #nt-cards::before {opacity:0}
+html body.nt-mobile.night-pc #nt-cards {
+    display:flex;align-items:center;justify-content:space-evenly;
+    width:min(96vw,590px);height:var(--nm-deck);left:50%;bottom:var(--nm-foot);
+}
+html body.nt-mobile.night-pc #night-table #nt-cards button {
+    position:relative;left:auto;bottom:0;width:var(--nm-card);transform:rotate(calc(var(--slot)*2.3deg));
+    translate:0;touch-action:manipulation;
+}
+html body.nt-mobile.night-pc #nt-cards button span {
+    font-size:clamp(11px,min(3.54vw,1.97dvh),17px);padding:.27em .12em .69em;letter-spacing:.06em;
+}
+html body.nt-mobile.night-pc #nt-cards button::after {content:none!important}
+html body.nt-mobile.night-pc #nt-cards button[aria-pressed=true] {translate:0 -5px!important}
+html body.nt-mobile.night-pc.nt-home:not(.nt-wide) #nt-cards::before {
+    content:"今晚的手牌";position:absolute;top:-4.75dvh;width:88%;text-align:center;
+    color:#e1b7ad;font:13px/1.4 var(--nt-serif);letter-spacing:.2em;
+    background:linear-gradient(90deg,transparent,#905862 26%,transparent 27% 73%,#905862 74%,transparent) center / 100% 1px no-repeat;
+}
+html body.nt-mobile.night-pc #nt-notice {
+    max-width:92vw;top:var(--nm-head);left:50%;bottom:auto;z-index:5;pointer-events:none;
+}
+html body.nt-mobile.night-pc #nt-drink-note {
+    left:auto;right:13px;bottom:calc(var(--nm-input) + var(--nm-foot) + 8px);
+    width:min(80vw,278px);font-size:12px;animation:nm-note 4s both;
+}
+html body.nt-mobile.night-pc #nt-drink-note::before {left:auto;right:24px}
+@keyframes nm-note {0%,100%{opacity:0} 7%,88%{opacity:1}}
+@keyframes nm-drop {from{translate:0 -38%;opacity:0}}
+
+/* Anchor the composer to the visual viewport, including iOS keyboard panning. */
+html body.nt-mobile.night-pc #sheld {
+    --nm-chat-top:max(var(--nm-head),min(33dvh,55vw));
+    inset:calc(var(--nm-top) + var(--nm-chat-top)) 0 auto!important;
+    width:min(760px,calc(100% - 16px - env(safe-area-inset-left) - env(safe-area-inset-right)))!important;
+    height:calc(var(--nm-height) - var(--nm-chat-top) - var(--nm-foot))!important;
+    display:flex!important;flex-direction:column;min-height:0!important;
+    background:linear-gradient(#20141ef7,#100c14)!important;border-radius:14px 14px 5px 5px;
+    z-index:20;box-shadow:0 0 24px #0902098a;
+}
+html body.nt-mobile.night-pc:is(.nt-wide,.nt-typing) #sheld {--nm-chat-top:var(--nm-head)}
+html body.nt-mobile.night-pc.nt-home:not(.nt-wide) #sheld {
+    background:none!important;box-shadow:none;pointer-events:none;visibility:hidden;
+}
+html body.nt-mobile.night-pc.nt-home:not(.nt-wide) #sheld #nt-quick-panel:not([hidden]) {visibility:visible}
+html body.nt-mobile.night-pc.nt-home #sheld #nonQRFormItems,
+html body.nt-mobile.night-pc.nt-home #nt-reader button:last-child,
+html body.nt-mobile.night-pc.nt-home.nt-wide #sheld #chat > :not(.welcomePanel),
+html body.nt-mobile.night-pc.nt-home.nt-wide #sheld #chat .welcomeShortcuts,
+html body.nt-mobile.night-pc.nt-home.nt-wide #sheld #chat .welcomeHeader {display:none!important}
+html body.nt-mobile.night-pc.nt-home.nt-wide #sheld #chat .welcomePanel {padding:10px}
+html body.nt-mobile.night-pc.nt-home.nt-wide #sheld #chat .welcomeHeaderVersionDisplay {font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html body.nt-mobile.night-pc.nt-home.nt-wide #sheld #chat .recentChat {border-radius:6px}
+html body.nt-mobile.night-pc.nt-home.nt-wide #sheld #chat .recentChatInfo {min-width:0}
+#nt-reader {
+    display:grid;align-items:center;grid-template-columns:76px minmax(0,1fr) 76px;
+    flex:0 0 44px;color:#ffb7cc;font:700 15px/1.4 var(--nt-serif);letter-spacing:.1em;
+    text-align:center;border:1px solid #865365;border-radius:14px 14px 0 0;border-bottom:1px solid #77445888;
+}
+#nt-reader strong {white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+#nt-reader button {
+    appearance:none;cursor:pointer;color:#f9e2dd;line-height:1;font:14px var(--nt-serif);
+    margin:0;border:none;box-shadow:none;padding:0;background:transparent;height:100%;
+}
+html body.nt-mobile.night-pc #sheld #chat {
+    clip-path:none;min-height:0!important;max-height:none!important;width:100%!important;
+    border:none!important;border-radius:0;padding:0;background:none!important;box-shadow:none;
+    overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;margin:0;
+}
+html body.nt-mobile.night-pc #sheld #chat>.mes:not(.smallSysMes) {
+    min-height:0!important;flex:0 0 auto;--j-p:12px;
+}
+html body.nt-mobile.night-pc #sheld #chat .mes:not(.smallSysMes) .mes_block {min-width:0;width:100%}
+html body.nt-mobile.night-pc #sheld #chat .mes:not(.smallSysMes) .name_text {
+    background:none;color:var(--ink);padding:0;clip-path:none;font-size:16px;
+    text-align:left;min-width:0;overflow-wrap:anywhere;letter-spacing:.03em;
+}
+html body.nt-mobile.night-pc #sheld #chat .mes:not(.smallSysMes) .mes_text {
+    overflow-wrap:anywhere;line-height:1.8;padding:3px 1px 7px;
+}
+html body.nt-mobile.night-pc #sheld #chat .mes:not(.smallSysMes) .mesAvatarWrapper :is(.mesIDDisplay,.tokenCounterDisplay,.mes_timer) {display:none}
+html body.nt-mobile.night-pc #sheld #chat .mes:not(.smallSysMes) .mes_button {padding:6px}
+html body.nt-mobile.night-pc #sheld #chat .mes:not(.smallSysMes) :is(.mes_edit_buttons,.mes_buttons) {flex-wrap:wrap}
+html body.nt-mobile.night-pc #sheld #form_sheld {
+    width:100%;margin:0;padding:0!important;flex:none;max-height:45%;overflow:auto;
+}
+html body.nt-mobile.night-pc #sheld #form_sheld #nonQRFormItems {
+    padding:1px 4px;border-radius:7px;box-shadow:inset 0 0 0 1px #845268!important;
+    background:linear-gradient(#291f2b,#18121d)!important;display:flex;align-items:center;flex-wrap:nowrap;
+}
+html body.nt-mobile.night-pc #sheld #form_sheld #nonQRFormItems #send_textarea {
+    font-size:16px;min-width:0!important;flex:1 1 0;padding-inline:5px!important;
+    max-height:calc(var(--nm-height)*.19)!important;color:#fff1ee;
+}
+html body.nt-mobile.night-pc #sheld #form_sheld #send_textarea::placeholder {font-size:13px}
+html body.nt-mobile.night-pc #sheld #form_sheld #nonQRFormItems #leftSendForm {gap:0;flex-wrap:nowrap}
+html body.nt-mobile.night-pc #sheld #form_sheld #leftSendForm :is(#options_button,#extensionsMenuButton) {width:32px;height:44px}
+html body.nt-mobile.night-pc #sheld #form_sheld #leftSendForm .nt-clink {width:21px}
+html body.nt-mobile.night-pc #sheld #form_sheld #nonQRFormItems #rightSendForm #send_but {width:44px}
+html body.nt-mobile.night-pc #sheld #form_sheld #nonQRFormItems #rightSendForm #send_but::before {left:8px;top:4px;height:46px}
+#nt-deal {
+    flex:0 0 44px;height:48px;position:relative;border:0;background:none;padding:0;cursor:pointer;
+    appearance:none;box-shadow:none;margin:0;
+}
+#nt-deal::before,#nt-deal::after {
+    content:"";position:absolute;width:20px;height:35px;top:6px;left:7px;
+    transform:rotate(-13deg);background:url(c3.webp) center/cover;
+}
+#nt-deal::after {left:17px;transform:rotate(12deg);background-image:url(c7.webp)}
+#nt-deal[aria-expanded=true] {filter:brightness(1.5)}
+html body.nt-mobile.night-pc:is(.nt-wide,.nt-typing) #nt-cards,
+html body.nt-mobile.night-pc:not(.nt-home) #nt-cards {display:none}
+html body.nt-mobile.night-pc:not(.nt-home).nt-dealt #nt-cards {
+    display:flex;bottom:calc(var(--nm-input) + var(--nm-foot));--nm-card:min(15.5vw,8dvh,70px);
+    --nm-deck:calc(var(--nm-card)*1.77 + 14px);
+}
+html body.nt-mobile.night-pc:not(.nt-home).nt-dealt #sheld #form_sheld {
+    margin-top:calc(min(15.5vw,8dvh,70px)*1.77 + 14px);
+}
+html body.nt-mobile.night-pc #sheld #send_form #nt-quick-panel {
+    width:min(92vw,440px);bottom:auto;top:calc(var(--nm-top) + var(--nm-height) - var(--nm-input) - var(--nm-foot) - 8px);
+    left:50%;transform:translate(-50%,-100%);max-height:calc(var(--nm-height)*.6);
+}
+html body.nt-mobile.night-pc.nt-home #sheld #send_form #nt-quick-panel {top:calc(var(--nm-top) + var(--nm-height) - var(--nm-foot) - var(--nm-deck) - 5px)}
+html body.nt-mobile.night-pc:has(#top-settings-holder > .drawer > .drawer-toggle > .openIcon) #night-table {visibility:hidden}
+html body.nt-mobile.night-pc #nt-haze {mask-image:radial-gradient(ellipse closest-side,#0000 93%,#000 120%);opacity:0}
+html body.nt-mobile.night-pc .nt-tipsy #nt-haze {opacity:.76;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,0 0,9px 11px,9px calc(100% - 10px),calc(100% - 9px) calc(100% - 10px),calc(100% - 9px) 11px,9px 11px)}
+@media(max-aspect-ratio: 11/23) {
+    html body.nt-mobile.night-pc {--nm-cups:calc(var(--nm-foot) + var(--nm-deck) + 10dvh)}
+}
+@media(max-height:540px) and (orientation:landscape) {
+    html body.nt-mobile.night-pc {
+        --nm-head:52px;--nm-foot:8px;--nm-card:min(8.4vw,14dvh);--nm-glass:12dvh;
+        --nm-cups:8dvh;--nm-counter:68dvh;--nt-bottle:13dvh;--nt-gap:64px;
+        --nt-base:calc(var(--nm-head) + var(--nt-bottle) + 53px);
+    }
+    html body.nt-mobile.night-pc.nt-home:not(.nt-wide) #nt-choices:not([hidden]) {width:49vw;left:28%}
+    html body.nt-mobile.night-pc #nt-choices span {font-size:13px}
+    html body.nt-mobile.night-pc.nt-home #night-table #nt-cards {
+        width:41vw;height:64dvh;left:75%;bottom:5dvh;display:grid;grid-template-columns:repeat(3,1fr);
+        justify-items:center;
+    }
+    html body.nt-mobile.night-pc.nt-home.nt-wide #night-table #nt-cards {display:none}
+    html body.nt-mobile.night-pc #nt-cards button span {font-size:min(2.85dvh,12px)}
+    html body.nt-mobile.night-pc #sheld {--nm-chat-top:var(--nm-head)}
+    html body.nt-mobile.night-pc #nt-reader {flex-basis:36px}
+    html body.nt-mobile.night-pc.nt-home:not(.nt-wide) #bg1::after {
+        background:linear-gradient(90deg,transparent 35%,#160e19 57%),var(--night-scene) left calc(28vw - 88dvh) top 29px/auto 88dvh no-repeat,#140c16;
+    }
+}
+html body.nt-mobile.night-pc.nt-typing {--nm-head:0px;--nm-foot:2px}
+html body.nt-mobile.night-pc.nt-typing #night-table :is(#nt-status,#nt-rack-key,#nt-ram),
+html body.nt-mobile.night-pc.nt-typing #night-table::before {display:none}
+html body.nt-mobile.night-pc.nt-typing #nt-reader {flex-basis:35px}
+@media(prefers-reduced-motion:reduce) {
+    html body.nt-mobile.night-pc #night-table #nt-score {animation:none}
+}
+
+html body.nt-mobile.night-pc #nt-fx {height:100dvh}
+/* Reserve a sixth, non-interactive slot for the hammer, even with a custom card order. */
+html body.nt-mobile.night-pc.nt-arming.nt-dealt #night-table #nt-cards {
+    --nm-card:min(14vw,7.7dvh,67px);
+    width:min(79vw,480px);left:calc(50% - min(8vw,49px));
+}
+html body.nt-mobile.night-pc.nt-arming.nt-dealt #nt-cards button span {font-size:clamp(10px,3.05vw,14px)}
+html body.nt-mobile.night-pc #nt-ready {
+    width:min(18vw,14dvh,105px);right:max(0px,calc(50% - 300px));bottom:calc(var(--nm-foot) + var(--nm-input) + 2px);
+}
+html body.nt-mobile.night-pc #nt-ready span,html body.nt-mobile.night-pc #nt-ready i {display:none}
+html body.nt-mobile.night-pc #nt-list {
+    top:50dvh;bottom:auto;transform:translateY(-50%);
+    background:linear-gradient(155deg,#301827,#17111b 35%,#100c15);
+    border:10px solid transparent;border-image:url(rim.png) 93 stretch;
+}
+html body.nt-mobile.night-pc #nt-shelf::before {content:none}
+html body.nt-mobile.night-pc #nt-shelf {background-position:left 3% top,right 3% top}
+html body.nt-mobile.night-pc.nt-rack-open #night-table::after {
+    content:"";position:absolute;left:50%;transform:translateX(-50%);top:calc(var(--nm-head) - 6px);
+    width:calc(3.55 * var(--nt-gap));height:5px;background:linear-gradient(#775668,#140914);z-index:8;
+}
+html body.nt-mobile.night-pc.nt-wide.nt-home #sheld #chat .welcomeHeaderTitle {display:none}
+html body.nt-mobile.night-pc.nt-wide.nt-home #sheld #chat .welcomeRecent {display:block!important}
+html body.nt-mobile.night-pc #sheld #nt-reader {background:linear-gradient(105deg,#321a29a1,#27162588);border-radius:14px 14px 0 0}
+html body.nt-mobile.night-pc.nt-targeting #nt-notice {top:calc(var(--nm-head) + 6px)}
+@media(max-height:360px) {
+    html body.nt-mobile.night-pc #night-table #nt-coin {top:calc(var(--nt-base) + 35px)}
+}
+@media(prefers-reduced-motion:no-preference) {
+    html body.nt-mobile.night-pc:not(.nt-home) #sheld {animation:nm-rise .26s ease-out}
+}
+@keyframes nm-rise {from {translate:0 25px;opacity:.3}}
+@media(max-height:540px) and (orientation:landscape) {
+    html body.nt-mobile.night-pc #nt-lighter {width:26dvh;top:76dvh;right:4vw}
+    html body.nt-mobile.night-pc #sheld #nt-reader button:last-child {display:none}
+}
