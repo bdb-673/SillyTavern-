@@ -1,3 +1,5 @@
+import {deal, resolveCup, rememberCup, makeDoll} from './art/lobby.js';
+import {mountMobile} from './art/mobile.js';
 // Desktop controls delegate to the original SillyTavern drawers and chat actions.
 const $ = s => document.querySelector(s);
 const context = () => globalThis.SillyTavern?.getContext?.();
@@ -329,30 +331,6 @@ function makeLighter() {
     hand.append(frames);
     return hand;
 }
-async function latestChat(rows,signal) {
-    // SillyTavern orders each section by last message, but places pins first.
-    const pinned=row=>row.querySelector('.recentChatPinned,.pinChat.active');
-    const first=rows[0], unpinned=rows.find(row=>!pinned(row));
-    if(!first || !unpinned || first===unpinned)return first;
-    const ctx=context();
-    const key=row=>row.dataset.group?{group:row.dataset.group}:{avatar:row.dataset.avatar};
-    const pins=rows.filter(pinned).map(row=>({...key(row),file_name:row.dataset.file+'.jsonl'}));
-    const response=await fetch('/api/chats/recent',{
-        method:'POST',headers:ctx.getRequestHeaders(),cache:'no-cache',signal,
-        body:JSON.stringify({max:rows.length-pins.length,pinned:pins})
-    });
-    if(!response.ok)return null;
-    const chats=await response.json();
-    function time(row) {
-        const {avatar,group,file}=row.dataset;
-        const match=chats.find(c=>(group?String(c.group)===group:c.avatar===avatar)
-            && (c.file_id===file || c.file_name===file+'.jsonl'));
-        return match ? ctx.timestampToMoment(match.last_mes).valueOf() : NaN;
-    }
-    const a=time(first), b=time(unpinned);
-    if(!Number.isFinite(a)||!Number.isFinite(b))return null;
-    return b>a?unpinned:first;
-}
 function mountCards(buttons, choices, art) {
     const check=$('#nt-check'), hammer=$('#nt-break'), notice=$('#nt-notice');
     const ctrl=new AbortController(), {signal}=ctrl, chat=$('#chat');
@@ -367,8 +345,8 @@ function mountCards(buttons, choices, art) {
         stage.classList.remove('nt-holding');
         lighting=false;
     }
-    async function ignite(button,item,remaining) {
-        if(!lighter || lighting || !inspecting || !item.isConnected)return;
+    async function ignite(button,key,remaining) {
+        if(!lighter || lighting || !inspecting)return;
         lighting=true;
         const hand=lighter;
         const active=()=>hand===lighter && !signal.aborted && hand.isConnected;
@@ -390,29 +368,26 @@ function mountCards(buttons, choices, art) {
                 if(!active())return;
                 hand.classList.remove('nt-striking','nt-spent');
             }
-            if(!item.isConnected){clear();hint('最近对话已更新，请重新查验');return;}
-            const name=item.querySelector('.characterName').textContent.trim();
+            const ctx=context();
+            const match=resolveCup(ctx?.characters,key);
+            if(!match)return expired();
+            const {name,avatar}=match.character;
             const face=document.createElement('b');
             face.className='nt-face';
             face.setAttribute('aria-hidden','true');
-            const avatar=item.querySelector('.avatar img');
             face.textContent=Array.from(name)[0];
-            if(avatar?.src){
+            if(avatar && avatar!=='none' && ctx.getThumbnailUrl){
                 const img=document.createElement('img');
                 img.alt='';img.draggable=false;img.onerror=()=>img.remove();
-                img.src=avatar.src;face.append(img);
+                img.src=ctx.getThumbnailUrl('avatar',avatar);
+                face.append(img);
             }
             button.prepend(face);
             button.classList.remove('nt-sealed','nt-igniting');
             button.classList.add('nt-burning','nt-lit');
             button.querySelector('span').textContent=name;
-            button.title=name+' · '+item.dataset.file;
-            button.onclick=()=>{
-                if(lighting)return;
-                clear();
-                if(item.isConnected)item.click();
-                else hint('最近对话已更新，请重新查验');
-            };
+            button.title=name+' · 进入对话';
+            button.onclick=()=>openCup(key);
             if(!remaining.some(b=>!b.classList.contains('nt-lit')))putAway();
             hint('点头像进入对话 · 再点查验收起');
         } catch (err) {
@@ -424,25 +399,50 @@ function mountCards(buttons, choices, art) {
             if(active())lighting=false;
         }
     }
-    const recentRows=()=>[...chat.querySelectorAll('.welcomePanel .recentChat[data-file]')].filter(el=>
-        el.dataset.file && (el.dataset.avatar || el.dataset.group));
-    choices[0].onclick=async()=>{
-        if(choices[0].disabled)return;
-        const rows=recentRows().filter(row=>!row.querySelector('.empty_chat_preview'));
-        if(!rows.length){hint('暂无可继续的对话，请用左下角的「角色」牌开始聊天');return;}
-        choices[0].disabled=true;
+    let cups=[], opening=false;
+    const atHome=()=>document.body.classList.contains('nt-home') && !!chat.querySelector('.welcomePanel');
+    function expired() {
+        cups=[];
+        clear();
+        hint('角色库已更新，请重新选杯');
+    }
+    function prepareCups() {
+        if(!cups.length)cups=deal(context()?.characters);
+        if(cups.length)return true;
+        hint('暂无可用角色，请先用「角色」牌添加角色');
+        return false;
+    }
+    async function openCup(key) {
+        if(opening || lighting || !atHome())return;
+        const ctx=context();
+        const match=resolveCup(ctx?.characters,key);
+        if(!match)return expired();
+        if(!ctx.selectCharacterById)return hint('当前酒馆不支持直接打开角色，请使用「角色」牌');
+        opening=true;
+        clear();
         try {
-            const target=await latestChat(rows,signal);
-            if(signal.aborted || inspecting || !document.body.classList.contains('nt-home') ||
-                document.body.classList.contains('nt-wide') || $('#top-settings-holder > .drawer > .drawer-toggle > .openIcon'))return;
-            if(!target?.isConnected){hint('请点「最近对话」查看聊天记录');return;}
-            hint('');
-            target.click();
+            // Use the native selection action so the character's existing chat is kept.
+            await ctx.selectCharacterById(match.id,{switchMenu:false});
+            const active=context();
+            if(String(active?.characterId)===String(match.id) && !active?.groupId){
+                rememberCup(key);
+                cups=[];
+            } else if(!signal.aborted && atHome())hint('酒馆还在处理当前对话，请稍后再试');
         } catch {
-            if(!signal.aborted && !inspecting)hint('暂时无法读取记录，请点「最近对话」');
+            if(!signal.aborted)hint('暂时无法进入该角色的对话，请重试');
         } finally {
-            choices[0].disabled=false;
+            opening=false;
         }
+    }
+    choices.forEach((button,i)=>{
+        button.onclick=()=>{ if(prepareCups())return openCup(cups[i]); };
+    });
+    $('#nt-doll').onclick=()=>{
+        if(opening || !atHome())return;
+        clear();
+        const temporary=chat.querySelector('.welcomePanel .openTemporaryChat');
+        if(temporary)temporary.click();
+        else hint('当前酒馆没有提供临时对话入口');
     };
     const originals=[...choices].map(el=>({label:el.querySelector('span').textContent, click:el.onclick}));
     function hint(message,hold=false) {
@@ -479,31 +479,21 @@ function mountCards(buttons, choices, art) {
             return;
         }
         if(document.body.classList.contains('nt-wide'))changeSize(false);
-        const entries=recentRows().filter(el=>el.querySelector('.characterName')?.textContent.trim());
-        const seen=new Set(), first=[], more=[];
-        for(const el of entries) {
-            const key=el.dataset.group?'g:'+el.dataset.group:'a:'+el.dataset.avatar;
-            (seen.has(key)?more:first).push(el);
-            seen.add(key);
-        }
-        const chats=first.concat(more).slice(0,3);
-        if(!chats.length){hint('暂无最近对话，先选择角色吧');return;}
+        if(opening || !prepareCups())return;
         inspecting=true;
         check.setAttribute('aria-pressed','true');
-        const targets=Array.from(choices).slice(0,chats.length);
+        const targets=Array.from(choices);
         targets.forEach((button,i)=>{
+            const key=cups[i];
             button.classList.add('nt-sealed');
             button.querySelector('span').textContent='点燃';
-            button.title='点燃第 '+(i+1)+' 杯，查验聊天角色';
-            button.onclick=()=>ignite(button,chats[i],targets);
+            button.title='点燃第 '+(i+1)+' 杯，查验角色';
+            button.onclick=()=>ignite(button,key,targets);
         });
-        for(let i=chats.length;i<choices.length;i++){
-            choices[i].onclick=()=>{if(!lighting){clear();originals[i].click();}};
-        }
         stage.classList.add('nt-holding');
         lighter=makeLighter();
         document.body.append(lighter);
-        hint('点选酒杯打火 · Esc 收起打火机',true);
+        hint(document.body.classList.contains('nt-mobile')?'点酒杯打火 · 再点查验收起':'点选酒杯打火 · Esc 收起打火机',true);
     };
     function unavailable(){
         return document.body.classList.contains('nt-home') || !context()?.chat?.length ||
@@ -522,7 +512,7 @@ function mountCards(buttons, choices, art) {
         document.body.classList.add('nt-targeting');
         art.arm();
         hammer.setAttribute('aria-pressed','true');
-        hint('点击要删除的楼层 · Esc 取消',true);
+        hint(document.body.classList.contains('nt-mobile')?'点选楼层 · 再点碎杯破局取消':'点击要删除的楼层 · Esc 取消',true);
     };
     chat.addEventListener('click',async event=>{
         if(!aiming)return;
@@ -550,12 +540,14 @@ function mountCards(buttons, choices, art) {
         if((aiming||inspecting)&&e.target.closest('#nt-hand,#nt-shelf,#nt-coin,#send_form,#top-settings-holder'))clear();
     },{capture:true,signal});
     const watch=new MutationObserver(()=>{
-        if((inspecting&&!chat.querySelector('.welcomePanel'))||(aiming&&unavailable()))clear();
+        if(!chat.querySelector('.welcomePanel'))cups=[];
+        if((inspecting&&!cups.length)||(aiming&&unavailable()))clear();
     });
     watch.observe(chat,{childList:true});
     watch.observe($('#mes_stop'),{childList:true});
     const {eventSource:bus,eventTypes:events}=context()||{};
     const resetMode=()=>{if(aiming||inspecting)clear();};
+    cleanups.push(mountMobile(stage, choices, {changeSize, resetMode, hint}));
     if(events?.CHAT_CHANGED)bus.on(events.CHAT_CHANGED,resetMode);
     cleanups.push(()=>{
         ctrl.abort();watch.disconnect();clearTimeout(timer);putAway();
@@ -780,7 +772,7 @@ export function unmount(){
     stage.remove();
     stage=null;
 }
-export function mount(exit) {
+export function mount(exit, arrangeCards) {
     const buttons = icons.map(([id])=>$('#'+id+' > .drawer-toggle > .drawer-icon'));
     if (!$('#chat') || !buttons.every(Boolean)) throw Error('找不到酒馆的对话区或工具栏。');
     stage = document.createElement('div');
@@ -805,9 +797,7 @@ export function mount(exit) {
       <div id="nt-notice" role="status" hidden></div>
       <div id="nt-status"><div id="nt-round"></div><div id="nt-turn"></div></div>
       <nav id="nt-choices" aria-label="酒馆大厅" hidden>
-         <button type="button">${cup}<span>继续对话</span></button>
-         <button type="button">${cup}<span>最近对话</span></button>
-         <button type="button">${cup}<span>临时对话</span></button>
+         ${['Ⅰ','Ⅱ','Ⅲ'].map(n=>'<button type="button">'+cup+'<span>未知之酒 · '+n+'</span></button>').join('')}
       </nav>
       <button type="button" id="nt-score" aria-expanded="false">
          <span id="nt-side0"><b></b><small></small><em><i></i></em></span>
@@ -818,12 +808,8 @@ export function mount(exit) {
     document.body.append(stage);
     stage.querySelector('#nt-exit').onclick=exit;
     const choices=stage.querySelectorAll('#nt-choices button');
-    choices[1].onclick=()=>{
-        changeSize(true);
-        $('#chat .welcomePanel.recentHidden .showRecentChats')?.click();
-        $('#chat').scrollTop=0;
-    };
-    choices[2].onclick=()=>$('#chat .welcomePanel .openTemporaryChat')?.click();
+    stage.append(makeDoll());
+    arrangeCards?.();
     for(const el of document.querySelectorAll('#leftSendForm :is(#options_button,#extensionsMenuButton)')){
         const glass=choices[0].querySelector('i').cloneNode(true);
         glass.className='nt-clink';

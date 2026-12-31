@@ -7,18 +7,10 @@ body #nightbar-entry {
 }
 body #nightbar-entry[hidden] {display:none!important}
 body #nightbar-entry:focus-visible {outline:2px solid #ff82af;outline-offset:4px;border-radius:40%}
-body #nightbar-entry::before {
-    content:"";position:absolute;inset:9px 3px 4px;z-index:-1;border-radius:48% 48% 44% 44%;
-    border:1px solid #c09165;box-shadow:0 3px 10px #090110aa,inset 0 0 0 2px #210d19,inset 0 0 0 3px #885166;
-    background:radial-gradient(ellipse,#a0356a,#401329 58%,#150d1b 86%);
-}
+body #nightbar-entry::before,body #nightbar-entry::after {content:none!important}
 body #nightbar-entry img {
     width:37px;height:76px;object-fit:contain;pointer-events:none;transform:rotate(13deg);
     filter:drop-shadow(0 2px 2px #0b000c) brightness(1.23);
-}
-body #nightbar-entry::after {
-    content:"✦";position:absolute;top:9px;right:0;color:#ffe7b0;
-    font:20px/1 Georgia,serif;text-shadow:0 1px 3px #250a13,0 0 6px #ff75a2;
 }
 body #nightbar-entry span {
     position:absolute;right:calc(100% + 8px);white-space:nowrap;background:#23101f;
@@ -48,6 +40,22 @@ body #nightbar-entry[aria-busy=true] {cursor:progress}
 #nightbar-settings .nb-bottles img {width:100%;height:49px;object-fit:contain;filter:brightness(1.3) drop-shadow(0 2px 2px #000a)}
 #nightbar-settings small {display:block;line-height:1.5;margin:7px 0;opacity:.85}
 #nightbar-settings .nb-enter {width:100%;margin:0;justify-content:center}
+#nightbar-settings .nb-selection {align-items:center}
+#nightbar-settings .nb-reset {all:unset;cursor:pointer;font-size:.9em;text-decoration:underline;text-underline-offset:3px}
+#nightbar-settings .nb-cards {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;padding:4px 1px}
+#nightbar-settings .nb-cards button {
+    all:unset;box-sizing:border-box;display:flex;align-items:flex-start;justify-content:center;
+    background:transparent center/100% 100% no-repeat;aspect-ratio:452/800;cursor:grab;
+    min-height:78px;user-select:none;-webkit-user-drag:element;filter:drop-shadow(0 2px 1px #0008);
+}
+#nightbar-settings .nb-cards button span {
+    writing-mode:vertical-rl;pointer-events:none;color:#fff2e3;font:bold 12px/1.6 SimSun,serif;
+    margin-top:18%;letter-spacing:1px;background:#1b0e19ec;border-inline:1px solid #bc8c61;padding:4px 0;
+}
+#nightbar-settings .nb-cards button:is(:hover,[aria-pressed="true"],:focus-visible) {outline:2px solid #ffce92;outline-offset:1px;translate:0 -3px}
+#nightbar-settings .nb-cards button[aria-pressed="true"] span {background:#ad154e}
+#nightbar-settings .nb-reset:focus-visible {outline:1px solid currentColor}
+#nightbar-settings small {text-wrap:pretty}
 body dialog#nightbar-transition[open] {
     all:initial!important;position:fixed!important;display:block!important;inset:0!important;
     width:100vw!important;height:100dvh!important;overflow:hidden!important;

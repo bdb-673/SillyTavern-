@@ -3,7 +3,6 @@ import {startPour} from './pour.js';
 import {configureLauncher} from './art/settings.js';
 import {transition} from './art/transitions.js';
 
-const desktop = matchMedia('(min-width: 1001px) and (min-height: 550px)');
 const positionKey = 'nightbar:bottle:v1';
 let shutdown;
 
@@ -114,7 +113,6 @@ export function activate() {
     }
     function enter() {
         if (sheet) return;
-        if (!desktop.matches) return notify('请放大窗口或缩小浏览器页面，桌面布局需要至少 1001 × 550 的可用空间。');
         if (document.getElementById('night-table')) return notify('旧版酒诡桌面正在运行，请先切回日常主题再点击酒瓶。');
         const style=document.createElement('link');
         sheet=style;
@@ -132,7 +130,6 @@ export function activate() {
             style.onload=style.onerror=null;
             await intro.ready;
             if(sheet!==style || signal.aborted)return;
-            if(!desktop.matches)return leave();
             if(document.getElementById('night-table'))return fail('旧版桌面已启用，请先切回日常主题。');
             try {
                 // Only suspend the existing CSS. Never overwrite the user's theme or settings.
@@ -146,7 +143,7 @@ export function activate() {
                     throw Error('未能加载酒馆样式');
                 stopPour=startPour();
                 mounted=true;
-                mount(exit);
+                mount(exit,settings.arrange);
                 settings.active(true);
                 intro.remove();
                 effect=null;
@@ -159,9 +156,6 @@ export function activate() {
         document.head.append(style);
     }
     button.addEventListener('click',enter,{signal});
-    desktop.addEventListener('change',()=>{
-        if(!desktop.matches && sheet)leave();
-    },{signal});
     shutdown=()=>{
         controller.abort();
         leave();
